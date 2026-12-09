@@ -60,6 +60,68 @@ def examples(cards):
     return f'<div class="example-grid">{content}</div>'
 
 
+PROJECT_CATEGORIES = [
+    ('kuhni', 'Кухни', 'Мебель под планировку и бытовые сценарии.', 'hero.jpg', 'Современная кухня', [
+        ('Кухня с островом', 'Центральная рабочая зона и хранение по периметру.', 'hero.jpg'),
+        ('Дерево и светлые поверхности', 'Тёплые фасады и открытая композиция.', 'gallery-kitchen-01.jpg'),
+        ('Кухня с витринными секциями', 'Сочетание закрытого хранения и лёгких стеклянных акцентов.', 'gallery-kitchen-02.jpg'),
+        ('Линейная композиция', 'Рабочая поверхность и встроенная техника вдоль стен.', 'kitchen.jpg'),
+    ]),
+    ('fasady', 'Кухонные фасады', 'Материалы и цвет задают характер пространства.', 'kitchen.jpg', 'Современные кухонные фасады', [
+        ('Светлое дерево', 'Спокойная текстура и ручки в тёплом металле.', 'kitchen.jpg'),
+        ('Деревянные фасады', 'Выразительная фактура в сочетании со светлой столешницей.', 'gallery-facade-01.jpg'),
+        ('Тёмная палитра', 'Контрастные фасады и лаконичная геометрия.', 'gallery-facade-02.jpg'),
+        ('Комбинированное решение', 'Разные материалы для нижних и верхних секций.', 'hero.jpg'),
+    ]),
+    ('shkafy', 'Шкафы', 'Хранение, встроенное в архитектуру помещения.', 'wardrobe-projects.jpg', 'Современные шкафы в спальне', [
+        ('Встроенный шкаф', 'Светлые фасады от пола до потолка.', 'wardrobe-built-in.jpg'),
+        ('Гардеробная под скатом', 'Система хранения повторяет линию мансардного потолка.', 'wardrobe-attic.jpg'),
+        ('Шкаф со стеклом', 'Остекление и деревянные фасады в одной композиции.', 'wardrobe-gallery.jpg'),
+        ('Открытая гардеробная', 'Полки и секции для вещей в отдельном пространстве.', 'wardrobe-niche.jpg'),
+    ]),
+    ('gostinaya', 'Гостиная', 'Мебель как часть целостного интерьера.', 'living.jpg', 'Интерьер гостиной', [
+        ('Зона отдыха', 'Мебель и материалы в спокойной общей палитре.', 'living.jpg'),
+        ('Открытые стеллажи', 'Хранение и зонирование без тяжёлых перегородок.', 'gallery-living-01.jpg'),
+        ('ТВ-зона', 'Низкие модули и свободное пространство вокруг них.', 'gallery-living-02.jpg'),
+        ('Единая композиция', 'Корпусная мебель поддерживает архитектуру комнаты.', 'interior.jpg'),
+    ]),
+    ('magaziny', 'Магазин', 'Планировка торгового зала и презентация товара.', 'retail.jpg', 'Интерьер магазина', [
+        ('Островная выкладка', 'Центральные конструкции и пристенные стеллажи.', 'retail.jpg'),
+        ('Торговый зал', 'Открытые витрины и понятная логика движения.', 'store.jpg'),
+        ('Магазин с подсветкой', 'Полки и прилавки помогают выделить ассортимент.', 'gallery-shop-01.jpg'),
+        ('Ювелирный салон', 'Остеклённые витрины и места для общения с покупателем.', 'gallery-shop-02.jpg'),
+    ]),
+    ('ofis', 'Офис', 'Мебель для ежедневной работы команды.', 'office.jpg', 'Интерьер офиса', [
+        ('Переговорная зона', 'Стол, посадочные места и открытое пространство.', 'office.jpg'),
+        ('Зона ожидания', 'Мебель для посетителей и первого контакта.', 'reception.jpg'),
+        ('Рабочие места', 'Столы и хранение для повседневных задач.', 'gallery-office-01.jpg'),
+        ('Кабинет', 'Компактное рабочее место и мебель для встречи.', 'gallery-office-02.jpg'),
+    ]),
+]
+
+
+def project_categories():
+    cards = []
+    for slug, title, lead, image, alt, items in PROJECT_CATEGORIES:
+        cards.append(f'''<a class="example-card example-link" href="projects-{slug}.html" aria-label="Открыть примеры: {title}"><img src="assets/{image}" alt="{alt}" loading="lazy"><div><span class="example-tag">Иллюстрации · не работы компании</span><h3>{title}</h3><p>{lead}</p><span class="example-more">Смотреть {len(items)} примера <span aria-hidden="true">↗</span></span></div></a>''')
+    return '<div class="example-grid">' + ''.join(cards) + '</div>'
+
+
+def project_detail(slug, title, lead, cover, items):
+    body = intro('03 / ПРИМЕРЫ РЕШЕНИЙ', f'{title}<br><em>в деталях.</em>', f'{lead} Здесь пока четыре временных визуальных ориентира — не выполненные работы компании.', cover, title)
+    body = body.replace('class="page-hero"', 'class="page-hero gallery-hero"', 1)
+    body = body.replace(f'<span>/</span>{title}</div>', f'<span>/</span><a href="projects.html">Примеры решений</a><span>/</span>{title}</div>', 1)
+    body += '<section class="section wrap gallery-section"><a class="back-link" href="projects.html">← Все направления</a>'
+    body += section_head('ПОДБОРКА ДЕМО', 'Идеи для<br><em>вашего проекта.</em>', 'Нажмите на фотографию, чтобы рассмотреть её крупнее. Реальные проекты и описания добавим после получения материалов клиента.')
+    body += '<div class="detail-grid">'
+    for number, (item_title, item_text, image) in enumerate(items, 1):
+        body += f'''<article class="detail-card"><button class="gallery-open" type="button" data-image="assets/{image}" data-caption="{item_title}" aria-label="Увеличить изображение: {item_title}"><img src="assets/{image}" alt="{item_title} — временная иллюстрация" loading="lazy"><span class="gallery-zoom" aria-hidden="true">↗</span></button><div class="detail-card-text"><span class="example-tag">{number:02d} / Иллюстрация · не работа компании</span><h3>{item_title}</h3><p>{item_text}</p></div></article>'''
+    body += '</div><div class="gallery-bottom"><a href="projects.html">← Вернуться ко всем направлениям</a><button class="inline-cta open-modal" data-topic="Примеры: ' + title + '">Обсудить похожий проект ↗</button></div></section>'
+    body += cta('Сделаем решение<br>под вашу задачу.', 'Покажите понравившийся пример и расскажите о своём пространстве.', 'Примеры: ' + title)
+    body += '''<dialog class="gallery-dialog" id="gallery-dialog" aria-label="Просмотр фотографии"><button class="gallery-close" type="button" aria-label="Закрыть фотографию">×</button><img src="" alt=""><p></p></dialog>'''
+    return body
+
+
 def cta(title, text, topic):
     return f'''<section class="inner-cta"><div class="wrap inner-cta-content"><div><span class="section-label">ОБСУДИМ ЗАДАЧУ</span><h2>{title}</h2><p>{text}</p></div><div><button class="btn btn-light open-modal" data-topic="{topic}">Оставить заявку <span>↗</span></button><a href="{TEL}">Или позвонить: {PHONE}</a></div></div></section>'''
 
@@ -93,7 +155,7 @@ business_body += cta('Оснащаете новое<br>пространство?
 
 
 projects_body = intro('03 / ПРИМЕРЫ РЕШЕНИЙ', 'Идеи для вашего<br><em>пространства.</em>', 'Подборка визуальных ориентиров для мебели дома, магазина и офиса. Все изображения на этой странице временные и не являются портфолио компании.', 'interior.jpg', 'Примеры решений')
-projects_body += '<section class="section wrap">' + section_head('ГАЛЕРЕЯ ДЕМО', 'Направления<br><em>в деталях.</em>', 'Реальные объекты, описания и города добавим после получения фотографий и подтверждения от клиента.') + examples([('Кухня', 'Мебель под планировку и бытовые сценарии.', 'hero.jpg', 'Современная кухня'), ('Кухонные фасады', 'Материалы и цвет задают характер пространства.', 'kitchen.jpg', 'Кухонные фасады'), ('Шкаф', 'Хранение, встроенное в архитектуру помещения.', 'wardrobe-projects.jpg', 'Современные шкафы в спальне'), ('Гостиная', 'Мебель как часть целостного интерьера.', 'living.jpg', 'Интерьер гостиной'), ('Магазин', 'Планировка торгового зала и презентация товара.', 'retail.jpg', 'Интерьер магазина'), ('Офис', 'Мебель для ежедневной работы команды.', 'office.jpg', 'Интерьер офиса')]) + '</section>'
+projects_body += '<section class="section wrap">' + section_head('ГАЛЕРЕЯ ДЕМО', 'Направления<br><em>в деталях.</em>', 'Выберите направление: внутри каждой подборки четыре временных визуальных ориентира. Реальные проекты добавим после получения фотографий клиента.') + project_categories() + '</section>'
 projects_body += cta('Ваш проект может<br>быть следующим.', 'Позвоните нам или оставьте заявку после подключения почты.', 'Обсудить проект')
 
 
@@ -114,6 +176,13 @@ pages = {
     'o-kompanii.html': ('О компании', 'Стильная линия плюс — мебель и торговое оборудование по индивидуальному заказу в Октябрьском.', 'about', about_body),
     'contacts.html': ('Контакты', 'Телефон компании Стильная линия плюс в Октябрьском: +7 (919) 151-69-95.', 'contacts', contacts_body),
 }
+for slug, title, lead, cover, alt, items in PROJECT_CATEGORIES:
+    pages[f'projects-{slug}.html'] = (
+        f'{title} — примеры решений',
+        f'Демонстрационная подборка: {title.lower()}. Стоковые изображения, не работы компании.',
+        'projects',
+        project_detail(slug, title, lead, cover, items),
+    )
 for filename, (title, description, active, body) in pages.items():
     (ROOT / filename).write_text(page(title, description, active, body), encoding='utf-8')
 

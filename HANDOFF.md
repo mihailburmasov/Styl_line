@@ -7,6 +7,7 @@
 - Сайт: https://mihailburmasov.github.io/Styl_line/
 - Репозиторий: https://github.com/mihailburmasov/Styl_line
 - Страницы: `index.html`, `mebel-dlya-doma.html`, `mebel-dlya-biznesa.html`, `projects.html`, `o-kompanii.html`, `contacts.html`.
+- В разделе примеров есть шесть отдельных подборок: кухни, кухонные фасады, шкафы, гостиная, магазин, офис. В каждой — четыре иллюстрации с увеличением по нажатию.
 
 ## Что сделано
 
