@@ -27,3 +27,10 @@
 | `gallery-shop-02.jpg` | [Pexels 33257666](https://www.pexels.com/photo/luxury-jewelry-store-interior-design-with-modern-decor-33257666/) |
 | `gallery-office-01.jpg` | [Pexels 8606292](https://www.pexels.com/photo/modern-office-interior-8606292/) |
 | `gallery-office-02.jpg` | [Pexels 35203644](https://www.pexels.com/photo/modern-office-interior-with-cozy-meeting-space-35203644/) |
+
+## Иллюстрации для карточек услуг
+
+| Файл | Источник |
+| --- | --- |
+| `service-counter.jpg` | [Pexels 2079693](https://www.pexels.com/photo/clear-glass-display-counter-2079693/) |
+| `service-kiosk.jpg` | [Pexels 34990739](https://www.pexels.com/photo/woman-shopping-at-perfume-kiosk-in-mall-34990739/) |

@@ -39,6 +39,10 @@ for path in pages:
             errors.append(f'{path.name}: отсутствует {ref}')
     if path.name != 'privacy.html' and '+7 (919) 151-69-95' not in text:
         errors.append(f'{path.name}: не найден телефон')
+    if path.name in ('mebel-dlya-doma.html', 'mebel-dlya-biznesa.html') and text.count('class="catalog-main"') != 6:
+        errors.append(f'{path.name}: ожидалось шесть ссылок с карточек услуг')
+    if path.name.startswith(('doma-', 'biznes-')) and text.count('class="gallery-open"') != 4:
+        errors.append(f'{path.name}: ожидалось четыре примера')
 
 print(f'Проверено страниц: {len(pages)}')
 print('\n'.join(errors) if errors else 'Ссылки, заголовки и телефон: без ошибок')
