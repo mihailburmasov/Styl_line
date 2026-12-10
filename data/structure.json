@@ -1,0 +1,39 @@
+{
+  "pages": [
+    "index",
+    "mebel-dlya-doma",
+    "mebel-dlya-biznesa",
+    "o-kompanii",
+    "contacts",
+    "privacy",
+    "404",
+    "doma-garderobnye",
+    "doma-kuhni",
+    "doma-kuhonnye-fasady",
+    "doma-mansardnye-shkafy",
+    "doma-mebel-dlya-komnat",
+    "doma-razdvizhnye-sistemy",
+    "doma-vstroennye-shkafy",
+    "biznes-ofisnaya-mebel",
+    "biznes-pavilony",
+    "biznes-prilavki",
+    "biznes-resepshen",
+    "biznes-stellazhi",
+    "biznes-vitriny"
+  ],
+  "servicesOrder": [
+    "doma-garderobnye",
+    "doma-kuhni",
+    "doma-kuhonnye-fasady",
+    "doma-mansardnye-shkafy",
+    "doma-mebel-dlya-komnat",
+    "doma-razdvizhnye-sistemy",
+    "doma-vstroennye-shkafy",
+    "biznes-ofisnaya-mebel",
+    "biznes-pavilony",
+    "biznes-prilavki",
+    "biznes-resepshen",
+    "biznes-stellazhi",
+    "biznes-vitriny"
+  ]
+}
