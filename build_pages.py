@@ -9,7 +9,7 @@ TEL = 'tel:+79191516995'
 COMPANY = 'Производство и точка'
 LEGAL = 'ООО «ПРОИЗВОДСТВО И ТОЧКА»'
 ADDRESS = '452613, Республика Башкортостан, г. Октябрьский, 35-й микрорайон, д. 14, кв. 53'
-BRAND = '<img class="brand-mark" src="assets/logo.svg" alt="" width="44" height="44"><span class="brand-name">ПРОИЗВОДСТВО<br><b>И ТОЧКА.</b></span>'
+BRAND = '<img class="brand-mark" src="assets/logo.svg?v=2" alt="" width="44" height="44"><span class="brand-name">ПРОИЗВОДСТВО<br><b>И ТОЧКА.</b></span>'
 
 
 def header(active):
@@ -42,7 +42,7 @@ def modal():
 
 
 def page(title, description, active, body):
-    return f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>{escape(title)} — {COMPANY}</title><meta name="description" content="{escape(description)}"><meta property="og:title" content="{escape(title)} — {COMPANY}"><meta property="og:description" content="{escape(description)}"><meta property="og:type" content="website"><link rel="icon" type="image/svg+xml" href="assets/logo.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"></head><body>{header(active)}<main>{body}</main>{footer()}{modal()}<script src="script.js"></script></body></html>'''
+    return f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>{escape(title)} — {COMPANY}</title><meta name="description" content="{escape(description)}"><meta property="og:title" content="{escape(title)} — {COMPANY}"><meta property="og:description" content="{escape(description)}"><meta property="og:type" content="website"><link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=2"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"></head><body>{header(active)}<main>{body}</main>{footer()}{modal()}<script src="script.js"></script></body></html>'''
 
 
 def intro(kicker, title, lead, image, crumb):
