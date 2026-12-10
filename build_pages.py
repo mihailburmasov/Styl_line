@@ -25,7 +25,7 @@ def header(active):
   <a class="brand" href="index.html" aria-label="{COMPANY} — главная">{BRAND}</a>
   <nav class="nav" aria-label="Основная навигация">{nav}<a class="mobile-contact" href="contacts.html">Контакты</a></nav>
   <div class="header-contact"><a class="header-phone" href="{TEL}">{PHONE}</a><span>Октябрьский, Башкортостан</span></div>
-  <button class="header-cta open-modal" data-topic="Обсудить проект">Обсудить проект <span>↗</span></button>
+  <button class="header-cta open-modal" data-topic="Обсудить проект">Обсудить проект</button>
   <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
 </header>'''
 
@@ -34,12 +34,12 @@ def footer():
     return f'''<footer class="footer corporate-footer"><div class="wrap footer-top">
   <div><a class="brand footer-brand" href="index.html">{BRAND}</a><p>Мебель для дома и бизнеса<br>по индивидуальному заказу.</p><span>{LEGAL}<br>ИНН 0269048538 · ОГРН 12502000192155</span></div>
   <div><b>Разделы</b><a href="mebel-dlya-doma.html">Мебель для дома</a><a href="mebel-dlya-biznesa.html">Для предприятий</a><a href="o-kompanii.html">О компании</a><a href="contacts.html">Контакты</a></div>
-  <div><b>Контакты</b><a class="footer-phone" href="{TEL}">{PHONE}</a><span>г. Октябрьский, Республика Башкортостан</span><a href="contacts.html#requisites">Реквизиты компании →</a><button class="footer-link open-modal" data-topic="Связаться">Обсудить проект ↗</button></div>
+  <div><b>Контакты</b><a class="footer-phone" href="{TEL}">{PHONE}</a><span>г. Октябрьский, Республика Башкортостан</span><a href="contacts.html#requisites">Реквизиты компании </a><button class="footer-link open-modal" data-topic="Связаться">Обсудить проект </button></div>
 </div><div class="wrap footer-bottom"><span>© 2026 {COMPANY} · Демо-версия</span><a href="privacy.html">Политика конфиденциальности</a><a class="studio" href="https://sitomika.ru/?utm_source=client_site&utm_medium=footer&utm_campaign=production-dot-demo" target="_blank" rel="noopener">Разработано в sitomika.ru</a></div></footer>'''
 
 
 def modal():
-    return '''<dialog class="modal" id="lead-modal" aria-labelledby="modal-title"><button class="modal-close" aria-label="Закрыть окно">×</button><div class="modal-inner"><div class="eyebrow"><span></span> ОБСУДИМ ВАШ ПРОЕКТ</div><h2 id="modal-title">Расскажите,<br><em>что задумали.</em></h2><p class="modal-lead">Звонок уже доступен. Отправку формы подключим после получения рабочего адреса почты.</p><form id="lead-form"><input type="hidden" name="topic" id="form-topic"><label>Ваше имя<input name="name" autocomplete="name" placeholder="Как к вам обращаться" required></label><label>Телефон или e-mail<input name="contact" autocomplete="tel" placeholder="Для ответа на заявку" required></label><label>Коротко о задаче<textarea name="message" placeholder="Например: встроенный шкаф в нишу"></textarea></label><label class="consent"><input type="checkbox" required><span>Согласен(на) с <a href="privacy.html" target="_blank">политикой обработки персональных данных</a></span></label><button class="btn btn-dark" type="submit">Отправить заявку <span>↗</span></button><p class="form-status" role="status" aria-live="polite"></p></form><a class="modal-phone" href="tel:+79191516995">Или позвоните: +7 (919) 151-69-95</a></div></dialog>'''
+    return '''<dialog class="modal" id="lead-modal" aria-labelledby="modal-title"><button class="modal-close" aria-label="Закрыть окно">×</button><div class="modal-inner"><div class="eyebrow"><span></span> ОБСУДИМ ВАШ ПРОЕКТ</div><h2 id="modal-title">Расскажите,<br><em>что задумали.</em></h2><p class="modal-lead">Звонок уже доступен. Отправку формы подключим после получения рабочего адреса почты.</p><form id="lead-form"><input type="hidden" name="topic" id="form-topic"><label>Ваше имя<input name="name" autocomplete="name" placeholder="Как к вам обращаться" required></label><label>Телефон или e-mail<input name="contact" autocomplete="tel" placeholder="Для ответа на заявку" required></label><label>Коротко о задаче<textarea name="message" placeholder="Например: встроенный шкаф в нишу"></textarea></label><label class="consent"><input type="checkbox" required><span>Согласен(на) с <a href="privacy.html" target="_blank">политикой обработки персональных данных</a></span></label><button class="btn btn-dark" type="submit">Отправить заявку</button><p class="form-status" role="status" aria-live="polite"></p></form><a class="modal-phone" href="tel:+79191516995">Или позвоните: +7 (919) 151-69-95</a></div></dialog>'''
 
 
 def page(title, description, active, body):
@@ -47,7 +47,7 @@ def page(title, description, active, body):
 
 
 def intro(kicker, title, lead, image, crumb):
-    return f'''<section class="page-hero"><div class="page-hero-photo" style="background-image:url('assets/{image}')"></div><div class="page-hero-overlay"></div><div class="wrap page-hero-content"><div class="breadcrumb"><a href="index.html">Главная</a><span>/</span>{crumb}</div><div class="eyebrow light"><span></span>{kicker}</div><h1>{title}</h1><p>{lead}</p><button class="btn btn-light open-modal" data-topic="{crumb}">Обсудить проект <span>↗</span></button></div></section>'''
+    return f'''<section class="page-hero"><div class="page-hero-photo" style="background-image:url('assets/{image}')"></div><div class="page-hero-overlay"></div><div class="wrap page-hero-content"><div class="breadcrumb"><a href="index.html">Главная</a><span>/</span>{crumb}</div><div class="eyebrow light"><span></span>{kicker}</div><h1>{title}</h1><p>{lead}</p><button class="btn btn-light open-modal" data-topic="{crumb}">Обсудить проект</button></div></section>'''
 
 
 def section_head(label, title, lead=''):
@@ -55,7 +55,7 @@ def section_head(label, title, lead=''):
 
 
 def category(number, title, text, image, alt, href):
-    return f'''<article class="catalog-card"><a class="catalog-main" href="{href}" aria-label="Посмотреть примеры: {title}"><img src="assets/{image}" alt="{alt}" loading="lazy"><div class="catalog-card-body"><span>{number}</span><h3>{title}</h3><p>{text}</p><strong class="catalog-view">Посмотреть примеры <span aria-hidden="true">↗</span></strong></div></a><button class="inline-cta open-modal catalog-price" data-topic="{title}">Узнать стоимость <span>↗</span></button></article>'''
+    return f'''<article class="catalog-card"><a class="catalog-main" href="{href}" aria-label="Посмотреть примеры: {title}"><img src="assets/{image}" alt="{alt}" loading="lazy"><div class="catalog-card-body"><span>{number}</span><h3>{title}</h3><p>{text}</p><strong class="catalog-view">Посмотреть примеры</strong></div></a><button class="inline-cta open-modal catalog-price" data-topic="{title}">Узнать стоимость</button></article>'''
 
 
 def examples(cards):
@@ -169,21 +169,21 @@ def project_detail(title, lead, cover, items, parent_file, parent_label, section
     body = intro(section, f'{title}<br><em>в деталях.</em>', f'{lead} Здесь пока четыре временных визуальных ориентира — не выполненные работы компании.', cover, title)
     body = body.replace('class="page-hero"', 'class="page-hero gallery-hero"', 1)
     body = body.replace(f'<span>/</span>{title}</div>', f'<span>/</span><a href="{parent_file}">{parent_label}</a><span>/</span>{title}</div>', 1)
-    body += f'<section class="section wrap gallery-section"><a class="back-link" href="{parent_file}">← Все направления: {parent_label.lower()}</a>'
+    body += f'<section class="section wrap gallery-section"><a class="back-link" href="{parent_file}">Все направления: {parent_label.lower()}</a>'
     body += section_head('ПОДБОРКА ДЕМО', 'Идеи для<br><em>вашего проекта.</em>', 'Нажмите на фотографию, чтобы рассмотреть её крупнее. Реальные проекты и описания добавим после получения материалов клиента.')
     body += '<div class="detail-grid">'
     for number, (item_title, item_text, image) in enumerate(items, 1):
-        body += f'''<article class="detail-card"><button class="gallery-open" type="button" data-image="assets/{image}" data-caption="{item_title}" aria-label="Увеличить изображение: {item_title}"><img src="assets/{image}" alt="{item_title} — временная иллюстрация" loading="lazy"><span class="gallery-zoom" aria-hidden="true">↗</span></button><div class="detail-card-text"><span class="example-tag">{number:02d} / Иллюстрация · не работа компании</span><h3>{item_title}</h3><p>{item_text}</p></div></article>'''
-    body += f'</div><div class="gallery-bottom"><a href="{parent_file}">← Вернуться к направлениям</a><button class="inline-cta open-modal" data-topic="{title}">Узнать стоимость ↗</button></div></section>'
+        body += f'''<article class="detail-card"><button class="gallery-open" type="button" data-image="assets/{image}" data-caption="{item_title}" aria-label="Увеличить изображение: {item_title}"><img src="assets/{image}" alt="{item_title} — временная иллюстрация" loading="lazy"><span class="gallery-zoom" aria-hidden="true">+</span></button><div class="detail-card-text"><span class="example-tag">{number:02d} / Иллюстрация · не работа компании</span><h3>{item_title}</h3><p>{item_text}</p></div></article>'''
+    body += f'</div><div class="gallery-bottom"><a href="{parent_file}">Вернуться к направлениям</a><button class="inline-cta open-modal" data-topic="{title}">Узнать стоимость </button></div></section>'
     if title == 'Кухни на заказ':
-        body += '''<section class="related-section"><div class="wrap related-layout"><img src="assets/gallery-facade-01.jpg" alt="Пример кухонных фасадов" loading="lazy"><div><span class="section-label">ЕЩЁ В ЭТОМ НАПРАВЛЕНИИ</span><h2>Кухонные<br><em>фасады.</em></h2><p>Посмотрите, как материалы и цвет меняют характер кухни.</p><a class="btn btn-dark" href="doma-kuhonnye-fasady.html">Посмотреть фасады <span>↗</span></a></div></div></section>'''
+        body += '''<section class="related-section"><div class="wrap related-layout"><img src="assets/gallery-facade-01.jpg" alt="Пример кухонных фасадов" loading="lazy"><div><span class="section-label">ЕЩЁ В ЭТОМ НАПРАВЛЕНИИ</span><h2>Кухонные<br><em>фасады.</em></h2><p>Посмотрите, как материалы и цвет меняют характер кухни.</p><a class="btn btn-dark" href="doma-kuhonnye-fasady.html">Посмотреть фасады</a></div></div></section>'''
     body += cta('Сделаем решение<br>под вашу задачу.', 'Покажите понравившийся пример и расскажите о своём пространстве.', title)
     body += '''<dialog class="gallery-dialog" id="gallery-dialog" aria-label="Просмотр фотографии"><button class="gallery-close" type="button" aria-label="Закрыть фотографию">×</button><img src="" alt=""><p></p></dialog>'''
     return body
 
 
 def cta(title, text, topic):
-    return f'''<section class="inner-cta"><div class="wrap inner-cta-content"><div><span class="section-label">ОБСУДИМ ЗАДАЧУ</span><h2>{title}</h2><p>{text}</p></div><div><button class="btn btn-light open-modal" data-topic="{topic}">Оставить заявку <span>↗</span></button><a href="{TEL}">Или позвонить: {PHONE}</a></div></div></section>'''
+    return f'''<section class="inner-cta"><div class="wrap inner-cta-content"><div><span class="section-label">ОБСУДИМ ЗАДАЧУ</span><h2>{title}</h2><p>{text}</p></div><div><button class="btn btn-light open-modal" data-topic="{topic}">Оставить заявку</button><a href="{TEL}">Или позвонить: {PHONE}</a></div></div></section>'''
 
 
 home_body = intro('01 / МЕБЕЛЬ ДЛЯ ДОМА', 'Мебель для дома<br><em>под вашу жизнь.</em>', 'Кухни, шкафы и встроенные решения по индивидуальным размерам. Используем пространство с толком и сохраняем цельный вид интерьера.', 'hero.jpg', 'Мебель для дома')
@@ -219,7 +219,7 @@ about_body += '<section class="section wrap">' + section_head('ГЕОГРАФИ�
 about_body += cta('Обсудим ваш<br>проект?', 'Расскажите, какую мебель хотите заказать.', 'О компании — обсудить проект')
 
 
-contacts_body = '''<section class="contact-hero"><div class="wrap"><div class="breadcrumb"><a href="index.html">Главная</a><span>/</span>Контакты</div><div class="section-label">05 / КОНТАКТЫ</div><h1>Давайте<br><em>обсудим задачу.</em></h1><p>Расскажите о проекте по телефону. Адрес электронной почты и ссылки на мессенджеры добавим после получения данных от клиента.</p></div></section><section class="section wrap contact-grid"><div><span class="section-label">ТЕЛЕФОН</span><a class="big-phone" href="tel:+79191516995">+7 (919) 151-69-95</a><span class="section-label">ГОРОД</span><p>Октябрьский, Республика Башкортостан</p><span class="section-label">ГЕОГРАФИЯ ЗАКАЗОВ</span><p>Башкортостан, Самара, Казань, Оренбург — условия обсуждаются индивидуально.</p></div><div class="contact-panel"><h2>Начнём с<br><em>вашей идеи.</em></h2><p>Сообщите назначение мебели, примерные размеры и город. Это поможет начать разговор предметно.</p><a class="btn btn-dark" href="tel:+79191516995">Позвонить <span>↗</span></a><button class="inline-cta open-modal" data-topic="Обсудить проект">Открыть форму заявки ↗</button><small>Форма пока работает в демонстрационном режиме и не отправляет данные.</small></div></section><section class="section wrap requisites" id="requisites"><span class="section-label">РЕКВИЗИТЫ</span><h2>Данные компании</h2><dl><div><dt>Юридическое лицо</dt><dd>ООО «ПРОИЗВОДСТВО И ТОЧКА»</dd></div><div><dt>ИНН / КПП</dt><dd>0269048538 / 026901001</dd></div><div><dt>ОГРН</dt><dd>12502000192155</dd></div><div><dt>Расчётный счёт</dt><dd>40702810729890000447</dd></div><div><dt>Корреспондентский счёт</dt><dd>30101810200000000824</dd></div><div><dt>БИК</dt><dd>042202824</dd></div><div><dt>Банк</dt><dd>Филиал «Нижегородский» АО «Альфа-Банк»</dd></div><div><dt>Юридический и фактический адрес</dt><dd>452613, Республика Башкортостан, г. Октябрьский, 35-й микрорайон, д. 14, кв. 53</dd></div><div><dt>Генеральный директор</dt><dd>Улитин Константин Владимирович</dd></div><div><dt>Идентификатор ЭДО</dt><dd>2AE8DB70558-5238-4F77-834B-346DA6865B47</dd></div></dl></section>'''
+contacts_body = '''<section class="contact-hero"><div class="wrap"><div class="breadcrumb"><a href="index.html">Главная</a><span>/</span>Контакты</div><div class="section-label">05 / КОНТАКТЫ</div><h1>Давайте<br><em>обсудим задачу.</em></h1><p>Расскажите о проекте по телефону. Адрес электронной почты и ссылки на мессенджеры добавим после получения данных от клиента.</p></div></section><section class="section wrap contact-grid"><div><span class="section-label">ТЕЛЕФОН</span><a class="big-phone" href="tel:+79191516995">+7 (919) 151-69-95</a><span class="section-label">ГОРОД</span><p>Октябрьский, Республика Башкортостан</p><span class="section-label">ГЕОГРАФИЯ ЗАКАЗОВ</span><p>Башкортостан, Самара, Казань, Оренбург — условия обсуждаются индивидуально.</p></div><div class="contact-panel"><h2>Начнём с<br><em>вашей идеи.</em></h2><p>Сообщите назначение мебели, примерные размеры и город. Это поможет начать разговор предметно.</p><a class="btn btn-dark" href="tel:+79191516995">Позвонить</a><button class="inline-cta open-modal" data-topic="Обсудить проект">Открыть форму заявки </button><small>Форма пока работает в демонстрационном режиме и не отправляет данные.</small></div></section><section class="section wrap requisites" id="requisites"><span class="section-label">РЕКВИЗИТЫ</span><h2>Данные компании</h2><dl><div><dt>Юридическое лицо</dt><dd>ООО «ПРОИЗВОДСТВО И ТОЧКА»</dd></div><div><dt>ИНН / КПП</dt><dd>0269048538 / 026901001</dd></div><div><dt>ОГРН</dt><dd>12502000192155</dd></div><div><dt>Расчётный счёт</dt><dd>40702810729890000447</dd></div><div><dt>Корреспондентский счёт</dt><dd>30101810200000000824</dd></div><div><dt>БИК</dt><dd>042202824</dd></div><div><dt>Банк</dt><dd>Филиал «Нижегородский» АО «Альфа-Банк»</dd></div><div><dt>Юридический и фактический адрес</dt><dd>452613, Республика Башкортостан, г. Октябрьский, 35-й микрорайон, д. 14, кв. 53</dd></div><div><dt>Генеральный директор</dt><dd>Улитин Константин Владимирович</dd></div><div><dt>Идентификатор ЭДО</dt><dd>2AE8DB70558-5238-4F77-834B-346DA6865B47</dd></div></dl></section>'''
 
 
 pages = {
@@ -263,7 +263,7 @@ for filename, target in legacy.items():
     )
 (ROOT / 'projects.html').write_text(
     page('Выберите направление', 'Примеры решений находятся в разделах мебели для дома и бизнеса.', 'home',
-         '<section class="contact-hero"><div class="wrap"><h1>Примеры теперь<br><em>внутри направлений.</em></h1><p>Выберите нужный тип мебели и откройте подборку прямо из карточки услуги.</p><div class="legacy-choices"><a class="btn btn-dark" href="mebel-dlya-doma.html">Мебель для дома ↗</a><a class="btn btn-dark" href="mebel-dlya-biznesa.html">Для бизнеса ↗</a></div></div></section>'),
+         '<section class="contact-hero"><div class="wrap"><h1>Примеры теперь<br><em>внутри направлений.</em></h1><p>Выберите нужный тип мебели и откройте подборку прямо из карточки услуги.</p><div class="legacy-choices"><a class="btn btn-dark" href="mebel-dlya-doma.html">Мебель для дома </a><a class="btn btn-dark" href="mebel-dlya-biznesa.html">Для бизнеса </a></div></div></section>'),
     encoding='utf-8',
 )
 
@@ -277,7 +277,7 @@ index = index.replace('href="#home"', 'href="mebel-dlya-doma.html"').replace('hr
 index = index.replace('<a class="text-link light-link" href="mebel-dlya-doma.html">', '<a class="text-link light-link" href="#directions">')
 index = index.replace('Обсудить мебель для дома', 'Подробнее о мебели для дома')
 index = index.replace('Обсудить оборудование', 'Подробнее об оборудовании')
-index = index.replace('<button class="btn btn-dark open-modal" data-topic="Мебель для дома">Подробнее о мебели для дома <span>↗</span></button>', '<a class="btn btn-dark" href="mebel-dlya-doma.html">Подробнее о мебели для дома <span>↗</span></a>')
-index = index.replace('<button class="btn btn-outline open-modal" data-topic="Оборудование для бизнеса">Подробнее об оборудовании <span>↗</span></button>', '<a class="btn btn-outline" href="mebel-dlya-biznesa.html">Подробнее об оборудовании <span>↗</span></a>')
+index = index.replace('<button class="btn btn-dark open-modal" data-topic="Мебель для дома">Подробнее о мебели для дома</button>', '<a class="btn btn-dark" href="mebel-dlya-doma.html">Подробнее о мебели для дома</a>')
+index = index.replace('<button class="btn btn-outline open-modal" data-topic="Оборудование для бизнеса">Подробнее об оборудовании</button>', '<a class="btn btn-outline" href="mebel-dlya-biznesa.html">Подробнее об оборудовании</a>')
 index = index.replace('<link rel="stylesheet" href="styles.css">', '<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css">') if 'pages.css' not in index else index
 index_file.write_text(index, encoding='utf-8')
