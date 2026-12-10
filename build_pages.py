@@ -6,6 +6,10 @@ import re
 ROOT = Path(__file__).parent
 PHONE = '+7 (919) 151-69-95'
 TEL = 'tel:+79191516995'
+COMPANY = 'Производство и точка'
+LEGAL = 'ООО «ПРОИЗВОДСТВО И ТОЧКА»'
+ADDRESS = '452613, Республика Башкортостан, г. Октябрьский, 35-й микрорайон, д. 14, кв. 53'
+BRAND = '<img class="brand-mark" src="assets/logo.svg" alt="" width="44" height="44"><span class="brand-name">ПРОИЗВОДСТВО<br><b>И ТОЧКА.</b></span>'
 
 
 def header(active):
@@ -18,7 +22,7 @@ def header(active):
     nav = ''.join(f'<a href="{href}"{(" aria-current=" + chr(34) + "page" + chr(34)) if key == active else ""}>{label}</a>' for href, label, key in links)
     return f'''<div class="demo-strip">Демо-версия · Фотографии иллюстративные · Форма пока не отправляет заявки</div>
 <header class="header corporate-header" id="top">
-  <a class="brand" href="index.html" aria-label="Стильная линия плюс — главная"><span class="brand-mark">СЛ<span>+</span></span><span class="brand-name">СТИЛЬНАЯ<br>ЛИНИЯ <b>ПЛЮС</b></span></a>
+  <a class="brand" href="index.html" aria-label="{COMPANY} — главная">{BRAND}</a>
   <nav class="nav" aria-label="Основная навигация">{nav}<a class="mobile-contact" href="contacts.html">Контакты</a></nav>
   <div class="header-contact"><a class="header-phone" href="{TEL}">{PHONE}</a><span>Октябрьский, Башкортостан</span></div>
   <button class="header-cta open-modal" data-topic="Обсудить проект">Обсудить проект <span>↗</span></button>
@@ -28,10 +32,10 @@ def header(active):
 
 def footer():
     return f'''<footer class="footer corporate-footer"><div class="wrap footer-top">
-  <div><a class="brand footer-brand" href="index.html"><span class="brand-mark">СЛ<span>+</span></span><span class="brand-name">СТИЛЬНАЯ<br>ЛИНИЯ <b>ПЛЮС</b></span></a><p>Мебель для дома и бизнеса<br>по индивидуальному заказу.</p></div>
+  <div><a class="brand footer-brand" href="index.html">{BRAND}</a><p>Мебель для дома и бизнеса<br>по индивидуальному заказу.</p><span>{LEGAL}<br>ИНН 0269048538 · ОГРН 12502000192155</span></div>
   <div><b>Разделы</b><a href="mebel-dlya-doma.html">Мебель для дома</a><a href="mebel-dlya-biznesa.html">Для предприятий</a><a href="o-kompanii.html">О компании</a><a href="contacts.html">Контакты</a></div>
-  <div><b>Контакты</b><a class="footer-phone" href="{TEL}">{PHONE}</a><span>г. Октябрьский, Республика Башкортостан</span><a href="contacts.html">Все контакты →</a><button class="footer-link open-modal" data-topic="Связаться">Обсудить проект ↗</button></div>
-</div><div class="wrap footer-bottom"><span>© 2026 Стильная линия плюс · Демо-версия</span><a href="privacy.html">Политика конфиденциальности</a><a class="studio" href="https://sitomika.ru/?utm_source=client_site&utm_medium=footer&utm_campaign=styl-line-demo" target="_blank" rel="noopener">Разработано в sitomika.ru</a></div></footer>'''
+  <div><b>Контакты</b><a class="footer-phone" href="{TEL}">{PHONE}</a><span>г. Октябрьский, Республика Башкортостан</span><a href="contacts.html#requisites">Реквизиты компании →</a><button class="footer-link open-modal" data-topic="Связаться">Обсудить проект ↗</button></div>
+</div><div class="wrap footer-bottom"><span>© 2026 {COMPANY} · Демо-версия</span><a href="privacy.html">Политика конфиденциальности</a><a class="studio" href="https://sitomika.ru/?utm_source=client_site&utm_medium=footer&utm_campaign=production-dot-demo" target="_blank" rel="noopener">Разработано в sitomika.ru</a></div></footer>'''
 
 
 def modal():
@@ -39,7 +43,7 @@ def modal():
 
 
 def page(title, description, active, body):
-    return f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>{escape(title)} — Стильная линия плюс</title><meta name="description" content="{escape(description)}"><meta property="og:title" content="{escape(title)} — Стильная линия плюс"><meta property="og:description" content="{escape(description)}"><meta property="og:type" content="website"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"></head><body>{header(active)}<main>{body}</main>{footer()}{modal()}<script src="script.js"></script></body></html>'''
+    return f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>{escape(title)} — {COMPANY}</title><meta name="description" content="{escape(description)}"><meta property="og:title" content="{escape(title)} — {COMPANY}"><meta property="og:description" content="{escape(description)}"><meta property="og:type" content="website"><link rel="icon" type="image/svg+xml" href="assets/logo.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"></head><body>{header(active)}<main>{body}</main>{footer()}{modal()}<script src="script.js"></script></body></html>'''
 
 
 def intro(kicker, title, lead, image, crumb):
@@ -208,21 +212,21 @@ business_body += '<section class="sector-section"><div class="wrap">' + section_
 business_body += cta('Оснащаете новое<br>пространство?', 'Расскажите о помещении и задачах. Обсудим состав оборудования и расчёт.', 'Мебель для предприятий')
 
 
-about_body = intro('04 / О КОМПАНИИ', 'Производство<br><em>под вашу задачу.</em>', '«Стильная линия плюс» — мебель под заказ из Октябрьского. Работаем с частными и корпоративными задачами.', 'reception.jpg', 'О компании')
+about_body = intro('04 / О КОМПАНИИ', 'Производство<br><em>под вашу задачу.</em>', '«Производство и точка» — мебель под заказ из Октябрьского для дома и бизнеса.', 'reception.jpg', 'О компании')
 about_body += '<section class="section wrap about-layout"><div>' + section_head('НАШ ПОДХОД', 'От задачи —<br><em>к решению.</em>', '') + '</div><div class="about-text"><p>Компания занимается корпусной мебелью для дома, а также мебелью и торговым оборудованием для предприятий. Это кухни, встроенные шкафы, витрины, павильоны и другие конструкции по индивидуальному проекту.</p><p>Нестандартные помещения и особые требования к функциональности — повод начать с обсуждения, а не подбирать готовый модуль.</p><div class="about-facts"><div><b>2</b><span>основных направления</span></div><div><b>4</b><span>региона и города в географии запросов</span></div></div></div></section>'
 about_body += '<section class="info-band"><div class="wrap info-band-grid"><div><span class="section-label">КАК РАБОТАЕМ</span><h2>Понятный путь<br><em>от идеи до мебели.</em></h2></div><div><ol><li><b>Обсуждаем задачу</b><span>Назначение мебели, размеры и пожелания.</span></li><li><b>Уточняем проект</b><span>Конструкцию, материалы, наполнение и стоимость.</span></li><li><b>Изготавливаем</b><span>После согласования параметров заказа.</span></li><li><b>Устанавливаем</b><span>С учётом условий конкретного объекта.</span></li></ol></div></div></section>'
 about_body += '<section class="section wrap">' + section_head('ГЕОГРАФИЯ', 'Работаем за пределами<br><em>одного города.</em>', 'Базируемся в Октябрьском. Рассматриваем запросы из Башкортостана, Самары, Казани и Оренбурга. Условия выезда уточняются индивидуально.') + '<div class="geo-cities"><span>Башкортостан</span><span>Самара</span><span>Казань</span><span>Оренбург</span></div></section>'
 about_body += cta('Обсудим ваш<br>проект?', 'Расскажите, какую мебель хотите заказать.', 'О компании — обсудить проект')
 
 
-contacts_body = '''<section class="contact-hero"><div class="wrap"><div class="breadcrumb"><a href="index.html">Главная</a><span>/</span>Контакты</div><div class="section-label">05 / КОНТАКТЫ</div><h1>Давайте<br><em>обсудим задачу.</em></h1><p>Расскажите о проекте по телефону. Адрес электронной почты и ссылки на мессенджеры добавим после получения данных от клиента.</p></div></section><section class="section wrap contact-grid"><div><span class="section-label">ТЕЛЕФОН</span><a class="big-phone" href="tel:+79191516995">+7 (919) 151-69-95</a><span class="section-label">ГОРОД</span><p>Октябрьский, Республика Башкортостан</p><span class="section-label">ГЕОГРАФИЯ ЗАКАЗОВ</span><p>Башкортостан, Самара, Казань, Оренбург — условия обсуждаются индивидуально.</p></div><div class="contact-panel"><h2>Начнём с<br><em>вашей идеи.</em></h2><p>Сообщите назначение мебели, примерные размеры и город. Это поможет начать разговор предметно.</p><a class="btn btn-dark" href="tel:+79191516995">Позвонить <span>↗</span></a><button class="inline-cta open-modal" data-topic="Обсудить проект">Открыть форму заявки ↗</button><small>Форма пока работает в демонстрационном режиме и не отправляет данные.</small></div></section>'''
+contacts_body = '''<section class="contact-hero"><div class="wrap"><div class="breadcrumb"><a href="index.html">Главная</a><span>/</span>Контакты</div><div class="section-label">05 / КОНТАКТЫ</div><h1>Давайте<br><em>обсудим задачу.</em></h1><p>Расскажите о проекте по телефону. Адрес электронной почты и ссылки на мессенджеры добавим после получения данных от клиента.</p></div></section><section class="section wrap contact-grid"><div><span class="section-label">ТЕЛЕФОН</span><a class="big-phone" href="tel:+79191516995">+7 (919) 151-69-95</a><span class="section-label">ГОРОД</span><p>Октябрьский, Республика Башкортостан</p><span class="section-label">ГЕОГРАФИЯ ЗАКАЗОВ</span><p>Башкортостан, Самара, Казань, Оренбург — условия обсуждаются индивидуально.</p></div><div class="contact-panel"><h2>Начнём с<br><em>вашей идеи.</em></h2><p>Сообщите назначение мебели, примерные размеры и город. Это поможет начать разговор предметно.</p><a class="btn btn-dark" href="tel:+79191516995">Позвонить <span>↗</span></a><button class="inline-cta open-modal" data-topic="Обсудить проект">Открыть форму заявки ↗</button><small>Форма пока работает в демонстрационном режиме и не отправляет данные.</small></div></section><section class="section wrap requisites" id="requisites"><span class="section-label">РЕКВИЗИТЫ</span><h2>Данные компании</h2><dl><div><dt>Юридическое лицо</dt><dd>ООО «ПРОИЗВОДСТВО И ТОЧКА»</dd></div><div><dt>ИНН / КПП</dt><dd>0269048538 / 026901001</dd></div><div><dt>ОГРН</dt><dd>12502000192155</dd></div><div><dt>Расчётный счёт</dt><dd>40702810729890000447</dd></div><div><dt>Корреспондентский счёт</dt><dd>30101810200000000824</dd></div><div><dt>БИК</dt><dd>042202824</dd></div><div><dt>Банк</dt><dd>Филиал «Нижегородский» АО «Альфа-Банк»</dd></div><div><dt>Юридический и фактический адрес</dt><dd>452613, Республика Башкортостан, г. Октябрьский, 35-й микрорайон, д. 14, кв. 53</dd></div><div><dt>Генеральный директор</dt><dd>Улитин Константин Владимирович</dd></div><div><dt>Идентификатор ЭДО</dt><dd>2AE8DB70558-5238-4F77-834B-346DA6865B47</dd></div></dl></section>'''
 
 
 pages = {
     'mebel-dlya-doma.html': ('Мебель для дома на заказ в Октябрьском', 'Кухни, встроенные шкафы, гардеробные и нестандартная корпусная мебель по индивидуальным размерам.', 'home-furniture', home_body),
     'mebel-dlya-biznesa.html': ('Мебель для предприятий и торговое оборудование', 'Витрины, торговые павильоны, прилавки и офисная мебель для магазинов, аптек, банков и офисов.', 'business', business_body),
-    'o-kompanii.html': ('О компании', 'Стильная линия плюс — мебель и торговое оборудование по индивидуальному заказу в Октябрьском.', 'about', about_body),
-    'contacts.html': ('Контакты', 'Телефон компании Стильная линия плюс в Октябрьском: +7 (919) 151-69-95.', 'contacts', contacts_body),
+    'o-kompanii.html': ('О компании', 'Производство и точка — мебель и торговое оборудование по индивидуальному заказу в Октябрьском.', 'about', about_body),
+    'contacts.html': ('Контакты и реквизиты', 'Телефон и реквизиты ООО «ПРОИЗВОДСТВО И ТОЧКА» в Октябрьском.', 'contacts', contacts_body),
 }
 for filename, title, lead, cover, items in HOME_GALLERIES:
     parent_file = 'doma-kuhni.html' if filename == 'doma-kuhonnye-fasady.html' else 'mebel-dlya-doma.html'
@@ -254,7 +258,7 @@ legacy = {
 }
 for filename, target in legacy.items():
     (ROOT / filename).write_text(
-        f'<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta http-equiv="refresh" content="0;url={target}"><title>Страница перемещена — Стильная линия плюс</title></head><body><main><h1>Страница перемещена</h1><p><a href="{target}">Открыть новую подборку</a></p><p><a href="{TEL}">{PHONE}</a></p></main></body></html>',
+        f'<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta http-equiv="refresh" content="0;url={target}"><title>Страница перемещена — {COMPANY}</title></head><body><main><h1>Страница перемещена</h1><p><a href="{target}">Открыть новую подборку</a></p><p><a href="{TEL}">{PHONE}</a></p></main></body></html>',
         encoding='utf-8',
     )
 (ROOT / 'projects.html').write_text(
