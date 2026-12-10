@@ -20,8 +20,7 @@ def header(active):
         ('o-kompanii.html', 'О компании', 'about'),
     ]
     nav = ''.join(f'<a href="{href}"{(" aria-current=" + chr(34) + "page" + chr(34)) if key == active else ""}>{label}</a>' for href, label, key in links)
-    return f'''<div class="demo-strip">Демо-версия · Фотографии иллюстративные · Форма пока не отправляет заявки</div>
-<header class="header corporate-header" id="top">
+    return f'''<header class="header corporate-header" id="top">
   <a class="brand" href="index.html" aria-label="{COMPANY} — главная">{BRAND}</a>
   <nav class="nav" aria-label="Основная навигация">{nav}<a class="mobile-contact" href="contacts.html">Контакты</a></nav>
   <div class="header-contact"><a class="header-phone" href="{TEL}">{PHONE}</a><span>Октябрьский, Башкортостан</span></div>
@@ -270,7 +269,7 @@ for filename, target in legacy.items():
 # Главная сохраняет исходную композицию, но использует общую навигацию и контакты.
 index_file = ROOT / 'index.html'
 index = index_file.read_text(encoding='utf-8')
-index = re.sub(r'<div class="demo-strip">.*?</header>', header('home'), index, count=1, flags=re.S)
+index = re.sub(r'<header class="header corporate-header".*?</header>', header('home'), index, count=1, flags=re.S)
 index = re.sub(r'<footer class="footer[^"]*">.*?</footer>', footer(), index, count=1, flags=re.S)
 index = re.sub(r'<dialog class="modal".*?</dialog>', modal(), index, count=1, flags=re.S)
 index = index.replace('href="#home"', 'href="mebel-dlya-doma.html"').replace('href="#business"', 'href="mebel-dlya-biznesa.html"')
