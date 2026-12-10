@@ -1,28 +1,32 @@
-const modal = document.querySelector('#lead-modal');
-const topic = document.querySelector('#form-topic');
+﻿const modal = document.querySelector('#lead-modal');
+const topicLabel = document.querySelector('#modal-topic');
+const hint = document.querySelector('#modal-hint');
 document.querySelectorAll('.open-modal').forEach(button => button.addEventListener('click', () => {
-  topic.value = button.dataset.topic || 'Общий вопрос';
+  const topic = button.dataset.topic || 'Общий вопрос';
+  const business = /бизнес|предприяти|торгов|витрин|прилав|стеллаж|офис|ресепшен|павильон|оборудован/i.test(topic);
+  topicLabel.textContent = `Тема: ${topic}`;
+  hint.textContent = business
+    ? 'Для разговора пригодятся размеры помещения, назначение оборудования и план или техническое задание, если они есть.'
+    : 'Для разговора пригодятся примерные размеры, фото помещения и пожелания по мебели, если они есть.';
   modal.showModal();
-  modal.querySelector('input[name="name"]').focus();
+  modal.querySelector('.modal-call').focus();
 }));
 document.querySelector('.modal-close').addEventListener('click', () => modal.close());
 modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
-document.querySelector('#lead-form').addEventListener('submit', event => {
-  event.preventDefault();
-  document.querySelector('.form-status').textContent = 'Демо-версия: отправка заявки пока не подключена. Контакты и почту добавим после получения данных от клиента.';
-});
 const menu = document.querySelector('.menu-toggle');
+const nav = document.querySelector('.nav');
 menu.addEventListener('click', () => {
-  const open = document.querySelector('.nav').classList.toggle('is-open');
+  const open = nav.classList.toggle('is-open');
   menu.setAttribute('aria-expanded', String(open));
+  menu.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
   menu.textContent = open ? '×' : '☰';
 });
 document.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => {
-  document.querySelector('.nav').classList.remove('is-open');
+  nav.classList.remove('is-open');
   menu.setAttribute('aria-expanded', 'false');
+  menu.setAttribute('aria-label', 'Открыть меню');
   menu.textContent = '☰';
 }));
-
 const galleryDialog = document.querySelector('#gallery-dialog');
 if (galleryDialog) {
   const image = galleryDialog.querySelector('img');
