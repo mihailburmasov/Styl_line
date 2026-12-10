@@ -49,6 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         unset($f);
         $page['hidden'] = isset($_POST['hidden']);
+        if (!empty($page['created'])) $page['displayName'] = trim((string)($_POST['displayName'] ?? $page['displayName']));
       } else {
         $name = basename((string)($_POST['revision'] ?? ''));
         if (!preg_match('~^\d{4}-\d\d-\d\d_\d\d-\d\d-\d\d_[a-f0-9]{4}_admin\.json$~', $name)) throw new RuntimeException('Неверная версия');
@@ -56,6 +57,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (($page['filename'] ?? '') !== $slug . '.html') throw new RuntimeException('Версия другой страницы');
       }
       save_page($page); jump('?page=' . rawurlencode($slug) . '&saved=1');
+    }
+    if ($action === 'create') {
+      $source = (string)($_POST['source'] ?? '');
+      $title = trim((string)($_POST['title'] ?? ''));
+      if (!in_array($source, site_structure()['servicesOrder'], true)) throw new RuntimeException('Выберите услугу-образец');
+      if (!preg_match('~^(doma|biznes)-[a-z0-9-]{3,55}$~', $slug)) throw new RuntimeException('Адрес должен начинаться с doma- или biznes-');
+      if ($title === '' || mb_strlen($title) > 90) throw new RuntimeException('Введите название услуги');
+      $origin = page_data($source);
+      $group = str_starts_with($slug, 'doma-') ? 'home' : 'business';
+      if ($origin['group'] !== $group) throw new RuntimeException('Образец должен быть из того же направления');
+      $file = data_path('pages/' . $slug . '.json');
+      $template = APP_DIR . '/templates/' . $slug . '.html';
+      if (is_file($file) || is_file($template)) throw new RuntimeException('Такая страница уже существует');
+      $new = $origin; $new['filename'] = $slug . '.html'; $new['created'] = true;
+      $new['displayName'] = $title; $new['hidden'] = true;
+      with_lock(function () use ($origin, $new, $source, $slug, $file, $template): void {
+        $structure = site_structure();
+        $old = file_get_contents(data_path('structure.json'));
+        try {
+          write_file_atomic($template, file_get_contents(APP_DIR . '/templates/' . $source . '.html'));
+          write_file_atomic($file, json_pretty($new));
+          $structure['pages'][] = $slug; $structure['servicesOrder'][] = $slug;
+          write_data_json('structure.json', $structure, 'admin');
+          build_site();
+        } catch (Throwable $e) {
+          write_file_atomic(data_path('structure.json'), $old);
+          @unlink($file); @unlink($template);
+          build_site(); throw $e;
+        }
+      });
+      jump('?page=' . rawurlencode($slug) . '&created=1');
     }
     if ($action === 'company') {
       $company = read_json(data_path('company.json'));
@@ -98,8 +130,10 @@ echo '<header><strong>Производство и точка · управлен
 if ($error) echo '<p class="error">' . esc($error) . '</p>';
 if (isset($_GET['saved'])) echo '<p class="ok">Сохранено. Сайт пересобран.</p>';
 if (isset($_GET['uploaded'])) echo '<p class="ok">Фотография загружена.</p>';
+if (isset($_GET['created'])) echo '<p class="ok">Страница создана и пока скрыта. Замените тексты и фотографии, затем снимите галочку «Скрыть страницу».</p>';
 if ($page) {
   echo '<p><a href="' . esc($base) . '/">← Все страницы</a></p><h1>' . esc($selected) . '</h1><form method="post" class="card"><input type="hidden" name="csrf" value="' . token() . '"><input type="hidden" name="action" value="save"><input type="hidden" name="slug" value="' . esc($selected) . '">';
+  if (!empty($page['created'])) echo '<label>Название в каталоге<input type="text" name="displayName" value="' . esc($page['displayName']) . '" required></label>';
   foreach ($page['fields'] as $f) {
     $key = esc($f['key']); $val = html_entity_decode((string)$f['value'], ENT_QUOTES | ENT_HTML5, 'UTF-8');
     echo '<div class="field"><label for="f-' . $key . '">' . esc($f['label']) . '</label>';
@@ -123,6 +157,8 @@ if ($page) {
 } else {
   echo '<h1>Страницы сайта</h1><p class="muted">Изменения хранятся в JSON. Предыдущие версии можно вернуть.</p><div class="grid">';
   foreach ($structure['pages'] as $slug) { $p = page_data($slug); echo '<a href="' . esc($base) . '/?page=' . esc($slug) . '"><strong>' . esc($slug) . '</strong><small>' . (!empty($p['hidden']) ? 'Скрыта · ' : '') . esc($p['group']) . ' · ' . count($p['fields']) . ' полей</small></a>'; }
-  echo '</div>';
+  echo '</div><details class="card"><summary>Добавить услугу по образцу</summary><form method="post"><input type="hidden" name="csrf" value="' . token() . '"><input type="hidden" name="action" value="create"><label>Адрес страницы<input type="text" name="slug" placeholder="doma-novaya-usluga" required></label><label>Название в каталоге<input type="text" name="title" required></label><label>Образец<select name="source">';
+  foreach ($structure['servicesOrder'] as $slug) echo '<option value="' . esc($slug) . '">' . esc($slug) . '</option>';
+  echo '</select></label><p class="muted">Новая страница сначала скрыта. Заполните её перед публикацией.</p><button>Создать страницу</button></form></details>';
 }
 echo '</main></html>';

@@ -14,6 +14,29 @@ function render_page(array $page): string {
   $company = read_json(data_path('company.json'));
   $safe = fn($s) => htmlspecialchars((string)$s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
   $html = str_replace(['+7 (919) 151-69-95', 'tel:+79191516995', 'ООО «ПРОИЗВОДСТВО И ТОЧКА»', '0269048538'], [$safe($company['phone']), $safe($company['phoneHref']), $safe($company['legalName']), $safe($company['inn'])], $html);
+  if (in_array($page['filename'], ['mebel-dlya-doma.html', 'mebel-dlya-biznesa.html'], true)) {
+    $group = $page['filename'] === 'mebel-dlya-doma.html' ? 'home' : 'business';
+    $added = '';
+    foreach (site_structure()['servicesOrder'] as $slug) {
+      $service = page_data($slug);
+      if (($service['group'] ?? '') !== $group) continue;
+      if (!empty($service['hidden'])) {
+        $pattern = '~<article class="catalog-card"><a class="catalog-main" href="' . preg_quote($slug, '~') . '\.html".*?</article>~s';
+        $html = preg_replace($pattern, '', $html);
+        continue;
+      }
+      if (empty($service['created'])) continue;
+      $title = $safe($service['displayName'] ?? $slug);
+      $image = '';
+      foreach ($service['fields'] as $f) if ($f['type'] === 'media') { $image = $safe($f['value']); break; }
+      $added .= '<article class="catalog-card"><a class="catalog-main" href="' . $slug . '.html" aria-label="Посмотреть примеры: ' . $title . '"><img src="' . $image . '" alt="' . $title . '" loading="lazy"><div class="catalog-card-body"><h3>' . $title . '</h3><strong class="catalog-view">Посмотреть примеры</strong></div></a><button class="inline-cta open-modal catalog-price" data-topic="' . $title . '">Обсудить расчёт</button></article>';
+    }
+    $marker = '</div></section><section class="info-band">';
+    if ($added !== '') {
+      if (!str_contains($html, $marker)) throw new RuntimeException('Не найден каталог услуг');
+      $html = str_replace($marker, $added . $marker, $html);
+    }
+  }
   if (preg_match('/\{\{[a-z]\d{3}\}\}/', $html)) throw new RuntimeException('Пустое поле шаблона ' . $page['filename']);
   return $html;
 }
